@@ -77,6 +77,11 @@ LabelForge was tested end-to-end on the [AG News benchmark dataset](https://hugg
 ### LLM Pre-Labeling
 Upload a CSV/JSON dataset and LabelForge classifies every item using gpt-4o-mini with calibrated confidence scores. Items above your confidence threshold (default 90%) are auto-approved — no human needed. The rest are queued for review with difficulty tags (easy/medium/hard) based on model confidence.
 
+<img width="1145" height="1052" alt="Screenshot 2026-04-13 210954" src="https://github.com/user-attachments/assets/95b6e604-6336-4336-b718-422480c59ba0" />
+
+<img width="1237" height="1204" alt="Screenshot 2026-04-13 211228" src="https://github.com/user-attachments/assets/29912c06-2f95-43f9-bcb8-92d7494669a4" />
+
+
 ### Smart Task Routing
 Not all annotators are equal. LabelForge tracks annotator performance and routes tasks accordingly:
 - **New annotators** (< 20 labels) get easy, high-confidence items as onboarding
@@ -85,17 +90,30 @@ Not all annotators are equal. LabelForge tracks annotator performance and routes
 
 Annotators are automatically promoted from new → standard → expert based on accuracy and volume.
 
+<img width="623" height="567" alt="Screenshot 2026-04-13 211308" src="https://github.com/user-attachments/assets/7af6dcde-0fb7-44a7-b1c6-e41a8c301c2e" />
+
+
 ### Annotation Interface
 Clean, focused labeling UI. One task at a time with the text prominently displayed, subtle AI suggestion as a hint (not the answer), label buttons, a running timer, and a progress counter. Auto-advances to the next task on submit.
+
+<img width="1183" height="510" alt="Screenshot 2026-04-13 211358" src="https://github.com/user-attachments/assets/3ebd4857-63fa-49a8-beb7-d7f739bcd73b" />
+
+<img width="1197" height="481" alt="Screenshot 2026-04-13 211800" src="https://github.com/user-attachments/assets/a6211fee-bfe0-4393-9251-78af5d1d7b5a" />
+
 
 ### Quality Engine
 After humans label items, a second LLM call (LLM-as-judge) independently evaluates each annotation as correct, incorrect, or ambiguous. The system computes:
 - Per-annotator accuracy (vs ground truth + vs judge)
 - Inter-annotator agreement rate
 - Anomaly detection — flags annotators with accuracy below 70% or suspiciously fast labeling speed (< 2 seconds/item)
+  
+<img width="1206" height="547" alt="Screenshot 2026-04-13 211854" src="https://github.com/user-attachments/assets/63a5c699-374e-4e74-bfd0-a79e5eeccb6f" />
 
 ### Analytics Dashboard
 Real-time project analytics: progress breakdown (auto-approved vs human-labeled vs pending), difficulty distribution, cost comparison (AI-assisted vs manual-only), and an annotator leaderboard ranked by accuracy with flagged bad actors highlighted.
+
+<img width="1177" height="641" alt="Screenshot 2026-04-13 211937" src="https://github.com/user-attachments/assets/6b754594-109a-40ec-8a72-1e0f871085f2" />
+
 
 ---
 
@@ -211,6 +229,7 @@ On first startup, LabelForge creates a demo project ("Customer Support Ticket Cl
 | Jake Wilson | 53% | 0.9s | New | **Flagged** (low accuracy + too fast) |
 
 The dashboard tells the story immediately — clear skill gradient, one bad actor automatically caught, 90% cost savings.
+
 
 ---
 
